@@ -75,6 +75,20 @@ function harness(initialSession = 'A') {
 
 const game = label => ({ label, turn: 'red', status: 'playing', moves: [] })
 
+test('an unavailable server is distinct from a confirmed empty session', async () => {
+  const h = harness()
+  assert.equal(h.current.loaded, false)
+  await h.respond(0, null, 503)
+  assert.equal(h.current.offline, true)
+  assert.equal(h.current.loaded, false)
+  const retry = h.current.refresh()
+  await h.respond(1, null)
+  await retry
+  assert.equal(h.current.offline, false)
+  assert.equal(h.current.loaded, true)
+  assert.equal(h.current.state.game, null)
+})
+
 test('switching to a session without a game clears the previous board', async () => {
   const h = harness()
   await h.respond(0, game('A'))

@@ -1,6 +1,6 @@
 {
   "name": "dsh-xiangqi",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
   "description": "中国象棋：在对话里跟模型下一盘棋",
@@ -21,7 +21,7 @@
   "bugs": "https://github.com/Galaxy-2001/dsh-xiangqi/issues",
   "keywords": ["dsh-plugin", "deepseek-harness", "xiangqi", "chinese-chess"],
   "scripts": {
-    "test": "node test-engine.mjs && node --test test-client-state.mjs",
+    "test": "node test-engine.mjs && node --test test-client-state.mjs test-notation.mjs",
     "check": "node --check index.js && node --check engine.js && node --check client.js",
     "prepack": "npm run check && npm test"
   },

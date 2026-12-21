@@ -1,4 +1,4 @@
-# 中国象棋（dsh-xiangqi）
+# 中国象棋 · 山河棋局（dsh-xiangqi）
 
 在 DeepSeek Harness 里跟模型下一盘中国象棋：你执红方点棋盘走子；模型执黑方，
 被你叫醒后调用 `xiangqi` 工具应招。
@@ -7,20 +7,28 @@
 [DeepSeek](https://www.deepseek.com/) 与 [Codex](https://github.com/codex)。
 具体分工和提交署名见 [贡献者](CONTRIBUTORS.md)。
 
+## 0.2.0 的新玩法
+
+- 点右上角调色盘，在青山、月夜和檀木之间切换。落子音默认关闭，可点喇叭开启。偏好保存在本机。
+- 棋盘随侧栏宽度缩放。圆点表示可走位置，虚线圈表示可吃的棋子。再点选中的棋子或按 Esc 取消选择。
+- 上一手用起点、虚线与四角标记显示。将军时，被攻击的将帅会亮起红圈。
+- 点下方的中文棋谱可以回看任一手，左右箭头逐手切换。回看期间实战继续同步，棋盘只读。点「回到实战」或按 Esc 回到最新局面。
+- 棋谱右端可复制整盘着法。重开与认输都需要再次确认。
+
 ## 安装与验证环境
 
 需要先安装 [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness)，
 并配置可以正常对话、调用工具的模型。本插件没有额外的运行时 npm 依赖。
 
-当前验证环境为 Windows 桌面端 DSH **0.2.1-rc.3**。0.1.0 已实测开局、双方走棋、
-对话应招与悔棋；0.1.1 的状态修复已通过自动化回归测试，完整桌面回归仍待进行。
-其他 DSH 版本、macOS 和 Linux 尚未实际验证。
+0.2.0 在 Windows 的隔离浏览器环境中验证了真实前端组件、棋谱回放和走棋交互。
+尚未完成 DSH 0.3.0-rc.4 桌面端的真实模型对弈验证。0.1.0 曾在 DSH 0.2.1-rc.3
+实测开局、双方走棋、对话应招与悔棋。macOS 和 Linux 尚未实测。
 
-从 [v0.1.1 发布页](https://github.com/Galaxy-2001/dsh-xiangqi/releases/tag/v0.1.1)
-下载 `dsh-xiangqi-0.1.1.tgz`，在它所在的目录执行：
+在源码目录执行以下命令生成并安装当前版本。已通过本地链接安装的用户，启用插件并重新启动 DSH 即可。
 
 ```powershell
-dsh plugin --profile desktop add ./dsh-xiangqi-0.1.1.tgz
+npm pack
+dsh plugin --profile desktop add ./dsh-xiangqi-0.2.0.tgz
 ```
 
 Web 版将 `desktop` 替换为 `web`。回到 DSH 的「插件」页面启用中国象棋；
@@ -78,6 +86,7 @@ npm pack
 | `client.js` | Client 半：左侧栏入口、主区域棋盘页、右侧栏常驻棋盘 |
 | `test-engine.mjs` | 规则引擎自检：`node test-engine.mjs` |
 | `test-client-state.mjs` | 会话切换、响应乱序和重复请求的隔离回归测试 |
+| `test-notation.mjs` | 中文记谱、吃子、回看、同路兵和损坏记录的回归测试 |
 
 ## HTTP 接口
 
