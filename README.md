@@ -1,7 +1,12 @@
 # 中国象棋 · 山河棋局（dsh-xiangqi）
 
-在 DeepSeek Harness 里跟模型下一盘中国象棋：你执红方点棋盘走子；模型执黑方，
-被你叫醒后调用 `xiangqi` 工具应招。
+在 DeepSeek Harness 的对话侧栏里下中国象棋。你执红先行，模型执黑应招。对弈中可以随时翻看棋谱，也可以一边下棋一边聊棋。
+
+[下载 v0.2.0 安装包](https://github.com/Galaxy-2001/dsh-xiangqi/releases/download/v0.2.0/dsh-xiangqi-0.2.0.tgz) · [安装说明](#安装与验证环境) · [更新记录](CHANGELOG.md)
+
+[![山河棋局三款皮肤，从左到右依次为青山、月夜和檀木，分别展示选子提示、棋谱回看和皮肤切换](docs/skins.png)](docs/skins.png)
+
+从左到右是 **青山**、**月夜** 和 **檀木**。点击图片可查看大图。
 
 项目维护：[Galaxy-2001](https://github.com/Galaxy-2001) · AI 协作贡献：
 [DeepSeek](https://www.deepseek.com/) 与 [Codex](https://github.com/codex)。
@@ -24,10 +29,9 @@
 尚未完成 DSH 0.3.0-rc.4 桌面端的真实模型对弈验证。0.1.0 曾在 DSH 0.2.1-rc.3
 实测开局、双方走棋、对话应招与悔棋。macOS 和 Linux 尚未实测。
 
-在源码目录执行以下命令生成并安装当前版本。已通过本地链接安装的用户，启用插件并重新启动 DSH 即可。
+从 [v0.2.0 发布页](https://github.com/Galaxy-2001/dsh-xiangqi/releases/tag/v0.2.0) 下载 `dsh-xiangqi-0.2.0.tgz`，在下载目录执行以下命令。使用本地链接的用户可更新源码，启用插件后重新启动 DSH。
 
 ```powershell
-npm pack
 dsh plugin --profile desktop add ./dsh-xiangqi-0.2.0.tgz
 ```
 

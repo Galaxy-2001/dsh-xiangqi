@@ -6,7 +6,7 @@
 | --- | --- |
 | [Galaxy-2001](https://github.com/Galaxy-2001) | 项目发起与维护、玩法需求、实际体验反馈和发布决策。 |
 | [DeepSeek](https://www.deepseek.com/)（AI 开发助手） | 在 DSH 中协助完成象棋插件的初版开发。 |
-| [Codex](https://github.com/codex)（AI 开发助手） | 发布前代码审查、会话与异步状态修复、回归测试、打包文档及宣传视频制作。 |
+| [Codex](https://github.com/codex)（AI 开发助手） | 设计并实现 0.2.0 的青山、月夜、檀木三款皮肤、自适应棋盘、中文棋谱、逐手回看和落子音。参与会话状态修复、回归测试、发布文档与宣传视频制作。 |
 
 这里记录的是实际协作贡献，不表示本项目由 DeepSeek 或 OpenAI 官方发布或背书。
 
